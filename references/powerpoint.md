@@ -19,7 +19,8 @@ python -X utf8 "$tools/powerpoint.py" inspect --template "$template" --work "$jo
 ## 2. 生成独立 SVG
 
 - 每页独立，按顺序用 01.svg、02.svg 等纯数字命名，放入专用文件夹。根节点使用数值宽高和等比 viewBox，所有坐标相对于页面，避免依赖 CSS、外部字体、网络、变换矩阵、滤镜和裁剪。背景、边框、色带、分隔线用少量原生几何元素，保持模板视觉框架。
-- 一标题、标签、正文视觉行各用一个可编辑 text。为每个 text 显式设置 x、y（基线）、font-family、font-size、font-weight、fill、text-anchor。坐标和字号用单个数值。优先 Microsoft YaHei、Arial、Cambria Math 等本机可用字体。局部颜色或字重才用 tspan 并核对转形是否拆框。禁止逐字坐标列表、逐字对象、转曲、文字位图或整页截图。保留多行归属，不能声称 SVG 自动将一段合成一个原生 TextFrame。
+- 每个标题、标签、正文视觉行各用一个可编辑 text。为每个 text 显式设置 x、y（基线）、font-family、font-size、font-weight、fill、text-anchor。坐标和字号用单个数值。优先 Microsoft YaHei、Arial、Cambria Math 等本机可用字体。局部颜色或字重才用 tspan 并核对转形是否拆框。禁止逐字坐标列表、逐字对象、转曲、文字位图或整页截图。保留多行归属，不能声称 SVG 自动将一段合成一个原生 TextFrame。
+- 默认将“设计一｜”等分类与标题主体写在同一行。如双色 tspan 导致转形拆框，先用单色完整标题重新测试，通过后在 PowerPoint 原生文本框内单独给前缀着色。复查标题文字、编号和断行，避免重复编号。
 - 每幅原图使用一个 image，以 xlink:href 内嵌完整 PNG 或 JPEG 的 base64，保持原图比例。不得外链、切片或平铺。不同位置复用同一原图要分别核对实际显示数量。
 
 ## 3. 配对测试和制作

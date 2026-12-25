@@ -1,4 +1,4 @@
 interface:
   display_name: "Reading Group · 组会文献汇报"
-  short_description: "从论文原图和指定模板制作中文组会汇报，逐页实测可编辑的 PowerPoint"
-  default_prompt: "用 $reading-group 将这篇论文做成中文组会汇报，沿用默认模板，在 Microsoft PowerPoint 中完成转形和验收。"
+  short_description: "用论文原图和简约模板制作可编辑的中文组会 PPT，逐页核对讲稿和排版"
+  default_prompt: "用 $reading-group 把这篇论文做成简约的中文组会 PPT，标题用陈述句或短语，设计和实验分别编号，在 Microsoft PowerPoint 中完成转形和验收。"
